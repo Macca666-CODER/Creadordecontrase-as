@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07111f">
+    <title>Cipher Vault — Generador de contraseñas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <main class="shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="Cipher Vault inicio"><span class="brand-mark">C</span><span>CIPHER
+                    <b>VAULT</b></span></a>
+            <span class="secure"><i></i> Generación segura</span>
+        </header>
+
+        <section class="hero">
+            <div>
+                <p class="eyebrow">HERRAMIENTA DE SEGURIDAD</p>
+                <h1>Generador de<br><strong>contraseñas</strong></h1>
+            </div>
+            <p class="intro">Crea contraseñas fuertes y únicas directamente en tu navegador. Ningún dato generado se
+                almacena ni se comparte.</p>
+        </section>
+
+        <section class="generator-grid">
+            <div class="config-panel">
+                <div class="section-title"><span>01</span>
+                    <h2>Configuración</h2>
+                </div>
+
+                <div class="length-head"><label for="lengthRange">Longitud</label><output id="lengthOutput">18</output>
+                </div>
+                <input id="lengthRange" class="range" type="range" min="6" max="64" value="18">
+
+                <fieldset class="options">
+                    <legend>Tipos de caracteres</legend>
+                    <label class="option"><span><b>Mayúsculas</b><small>A, B, C...</small></span><input id="uppercase"
+                            type="checkbox" checked><i></i></label>
+                    <label class="option"><span><b>Minúsculas</b><small>a, b, c...</small></span><input id="lowercase"
+                            type="checkbox" checked><i></i></label>
+                    <label class="option"><span><b>Números</b><small>0, 1, 2...</small></span><input id="numbers"
+                            type="checkbox" checked><i></i></label>
+                    <label class="option"><span><b>Símbolos</b><small>!, @, #...</small></span><input id="symbols"
+                            type="checkbox" checked><i></i></label>
+                </fieldset>
+
+                <label class="option exclude"><span><b>Excluir caracteres ambiguos</b><small>Evita I, l, 1, O y
+                            0</small></span><input id="ambiguous" type="checkbox"><i></i></label>
+            </div>
+
+            <div class="result-panel">
+                <div class="section-title"><span>02</span>
+                    <h2>Contraseña generada</h2>
+                </div>
+                <div class="password-wrap">
+                    <input id="passwordOutput" type="text" readonly aria-label="Contraseña generada">
+                    <button id="copyButton" type="button" title="Copiar contraseña">⧉</button>
+                </div>
+
+                <div class="strength-block">
+                    <div class="strength-head"><span>FORTALEZA</span><strong id="strengthLabel">Fuerte</strong></div>
+                    <div class="strength-bars" id="strengthBars"><i></i><i></i><i></i><i></i></div>
+                </div>
+
+                <div class="metrics">
+                    <article><span>Entropía</span><strong id="entropy">~ 117 bits</strong></article>
+                    <article><span>Tiempo estimado</span><strong id="crackTime">Siglos</strong></article>
+                </div>
+
+                <button class="generate-button" id="generateButton" type="button">Generar contraseña
+                    <span>↻</span></button>
+            </div>
+        </section>
+
+        <div class="toast" id="toast" role="status">Contraseña copiada</div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
